@@ -1,0 +1,14 @@
+C:\Users\Snake\source\repos\FoodMatchBackend\FoodMatchBackend\bin\Debug\FoodMatchBackend.dll.config
+C:\Users\Snake\source\repos\FoodMatchBackend\FoodMatchBackend\bin\Debug\FoodMatchBackend.dll
+C:\Users\Snake\source\repos\FoodMatchBackend\FoodMatchBackend\bin\Debug\FoodMatchBackend.pdb
+C:\Users\Snake\source\repos\FoodMatchBackend\FoodMatchBackend\obj\Debug\FoodMatchBackend.csproj.AssemblyReference.cache
+C:\Users\Snake\source\repos\FoodMatchBackend\FoodMatchBackend\obj\Debug\FoodMatchBackend.csproj.CoreCompileInputs.cache
+C:\Users\Snake\source\repos\FoodMatchBackend\FoodMatchBackend\obj\Debug\FoodMatchBackend.dll
+C:\Users\Snake\source\repos\FoodMatchBackend\FoodMatchBackend\obj\Debug\FoodMatchBackend.pdb
+C:\Users\mrj06\OneDrive\Desktop\PrograMovil\FoodMatchBackend\bin\Debug\FoodMatchBackend.dll.config
+C:\Users\mrj06\OneDrive\Desktop\PrograMovil\FoodMatchBackend\bin\Debug\FoodMatchBackend.dll
+C:\Users\mrj06\OneDrive\Desktop\PrograMovil\FoodMatchBackend\bin\Debug\FoodMatchBackend.pdb
+C:\Users\mrj06\OneDrive\Desktop\PrograMovil\FoodMatchBackend\obj\Debug\FoodMatchBackend.csproj.AssemblyReference.cache
+C:\Users\mrj06\OneDrive\Desktop\PrograMovil\FoodMatchBackend\obj\Debug\FoodMatchBackend.csproj.CoreCompileInputs.cache
+C:\Users\mrj06\OneDrive\Desktop\PrograMovil\FoodMatchBackend\obj\Debug\FoodMatchBackend.dll
+C:\Users\mrj06\OneDrive\Desktop\PrograMovil\FoodMatchBackend\obj\Debug\FoodMatchBackend.pdb

@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="FoodMatchDataContext">
+  <DataContextMoniker Name="/FoodMatchDataContextDataContext" />
+  <nestedChildShapes>
+    <classShape Id="e6fd0efc-4ff0-45b3-ac97-49d8d218a222" absoluteBounds="0.5, 0.5, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/FoodMatchDataContextDataContext/Comidas" />
+      <nestedChildShapes>
+        <elementListCompartment Id="d292b45e-65eb-41c7-aad4-84febd99a593" absoluteBounds="0.51500000000000012, 0.96, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="e73755f4-12f2-4908-b5df-36e5c860e099" absoluteBounds="3.375, 0.5, 2, 1.1939925130208333">
+      <DataClassMoniker Name="/FoodMatchDataContextDataContext/ComidasRestricciones" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1d038143-bc17-46e1-ba01-bbfe837711d9" absoluteBounds="3.3899999999999997, 0.96, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.5 : 1.09699625651042); (3.375 : 1.09699625651042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/FoodMatchDataContextDataContext/Comidas/Comidas_ComidasRestricciones" />
+      <nodes>
+        <classShapeMoniker Id="e6fd0efc-4ff0-45b3-ac97-49d8d218a222" />
+        <classShapeMoniker Id="e73755f4-12f2-4908-b5df-36e5c860e099" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="824d51dc-43e8-4d0e-9287-17370bbff31e" absoluteBounds="0.5, 3.125, 2, 1.3862939453125">
+      <DataClassMoniker Name="/FoodMatchDataContextDataContext/PreferenciasUsuarios" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f101365e-501e-45e8-a21f-be2672db173b" absoluteBounds="0.51499999999999968, 3.585, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(1.5 : 2.27089680989583); (1.5 : 3.125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/FoodMatchDataContextDataContext/Comidas/Comidas_PreferenciasUsuarios" />
+      <nodes>
+        <classShapeMoniker Id="e6fd0efc-4ff0-45b3-ac97-49d8d218a222" />
+        <classShapeMoniker Id="824d51dc-43e8-4d0e-9287-17370bbff31e" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="e2bd00fa-b114-4b08-a9ea-c5427ea1892d" absoluteBounds="6.25, 0.5, 2, 1.1939925130208333">
+      <DataClassMoniker Name="/FoodMatchDataContextDataContext/RestriccionesDieteticas" />
+      <nestedChildShapes>
+        <elementListCompartment Id="a35dc036-4baf-4875-b013-6bdad105f1e9" absoluteBounds="6.265, 0.96, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(6.25 : 1.09699625651042); (5.375 : 1.09699625651042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/FoodMatchDataContextDataContext/RestriccionesDieteticas/RestriccionesDieteticas_ComidasRestricciones" />
+      <nodes>
+        <classShapeMoniker Id="e2bd00fa-b114-4b08-a9ea-c5427ea1892d" />
+        <classShapeMoniker Id="e73755f4-12f2-4908-b5df-36e5c860e099" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="f597667c-8231-4e51-a973-611431cf86d1" absoluteBounds="3.375, 3, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/FoodMatchDataContextDataContext/Usuarios" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bbe44cb4-6828-4ea8-9d7f-1fad8c39210e" absoluteBounds="3.3899999999999997, 3.46, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(3.375 : 3.81814697265625); (2.5 : 3.81814697265625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/FoodMatchDataContextDataContext/Usuarios/Usuarios_PreferenciasUsuarios" />
+      <nodes>
+        <classShapeMoniker Id="f597667c-8231-4e51-a973-611431cf86d1" />
+        <classShapeMoniker Id="824d51dc-43e8-4d0e-9287-17370bbff31e" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="848715ca-1647-41f8-b9b5-5b4824b81c9f" absoluteBounds="6.25, 3.25, 2, 1.1939925130208333">
+      <DataClassMoniker Name="/FoodMatchDataContextDataContext/UsuariosRestricciones" />
+      <nestedChildShapes>
+        <elementListCompartment Id="f7dc8e76-43fb-4b71-a8c1-00a74de825ab" absoluteBounds="6.265, 3.71, 1.9700000000000002, 0.63399251302083326" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(7.25 : 1.69399251302083); (7.25 : 3.25)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/FoodMatchDataContextDataContext/RestriccionesDieteticas/RestriccionesDieteticas_UsuariosRestricciones" />
+      <nodes>
+        <classShapeMoniker Id="e2bd00fa-b114-4b08-a9ea-c5427ea1892d" />
+        <classShapeMoniker Id="848715ca-1647-41f8-b9b5-5b4824b81c9f" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.375 : 3.84699625651042); (6.25 : 3.84699625651042)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/FoodMatchDataContextDataContext/Usuarios/Usuarios_UsuariosRestricciones" />
+      <nodes>
+        <classShapeMoniker Id="f597667c-8231-4e51-a973-611431cf86d1" />
+        <classShapeMoniker Id="848715ca-1647-41f8-b9b5-5b4824b81c9f" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="ee3fbe5a-bb9e-458f-a4a0-6b8612ec7d23" absoluteBounds="1.25, 5.625, 2, 1.3862939453125">
+      <DataClassMoniker Name="/FoodMatchDataContextDataContext/Wishlist" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6d5ebb9d-f7be-4dbd-9838-07ed8931cf39" absoluteBounds="1.2650000000000001, 6.085, 1.9700000000000002, 0.8262939453125" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.5 : 1.71519903320312); (2.9062525 : 1.71519903320312); (2.9062525 : 5.625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/FoodMatchDataContextDataContext/Comidas/Comidas_Wishlist" />
+      <nodes>
+        <classShapeMoniker Id="e6fd0efc-4ff0-45b3-ac97-49d8d218a222" />
+        <classShapeMoniker Id="ee3fbe5a-bb9e-458f-a4a0-6b8612ec7d23" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(4.375 : 4.77089680989583); (4.375 : 6.31814697265625); (3.25 : 6.31814697265625)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/FoodMatchDataContextDataContext/Usuarios/Usuarios_Wishlist" />
+      <nodes>
+        <classShapeMoniker Id="f597667c-8231-4e51-a973-611431cf86d1" />
+        <classShapeMoniker Id="ee3fbe5a-bb9e-458f-a4a0-6b8612ec7d23" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

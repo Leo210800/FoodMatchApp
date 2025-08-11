@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="FoodMatchDB" Class="FoodMatchDataContextDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=(localdb)\LeonardoCamachoRojas;Initial Catalog=FoodMatchDB;Integrated Security=True" SettingsObjectName="FoodMatchBackend.Properties.Settings" SettingsPropertyName="FoodMatchDBConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Comidas" Member="Comidas">
+    <Type Name="Comidas">
+      <Column Name="ComidaID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Tipo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DetallesPreparacion" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="LinkPedido" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Association Name="Comidas_ComidasRestricciones" Member="ComidasRestricciones" ThisKey="ComidaID" OtherKey="ComidaID" Type="ComidasRestricciones" />
+      <Association Name="Comidas_PreferenciasUsuarios" Member="PreferenciasUsuarios" ThisKey="ComidaID" OtherKey="ComidaID" Type="PreferenciasUsuarios" />
+      <Association Name="Comidas_Wishlist" Member="Wishlist" ThisKey="ComidaID" OtherKey="ComidaID" Type="Wishlist" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ComidasRestricciones" Member="ComidasRestricciones">
+    <Type Name="ComidasRestricciones">
+      <Column Name="ComidaID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="RestriccionID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="Comidas_ComidasRestricciones" Member="Comidas" ThisKey="ComidaID" OtherKey="ComidaID" Type="Comidas" IsForeignKey="true" />
+      <Association Name="RestriccionesDieteticas_ComidasRestricciones" Member="RestriccionesDieteticas" ThisKey="RestriccionID" OtherKey="RestriccionID" Type="RestriccionesDieteticas" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PreferenciasUsuarios" Member="PreferenciasUsuarios">
+    <Type Name="PreferenciasUsuarios">
+      <Column Name="UsuarioID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ComidaID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="LeGusta" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="Comidas_PreferenciasUsuarios" Member="Comidas" ThisKey="ComidaID" OtherKey="ComidaID" Type="Comidas" IsForeignKey="true" />
+      <Association Name="Usuarios_PreferenciasUsuarios" Member="Usuarios" ThisKey="UsuarioID" OtherKey="UsuarioID" Type="Usuarios" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.RestriccionesDieteticas" Member="RestriccionesDieteticas">
+    <Type Name="RestriccionesDieteticas">
+      <Column Name="RestriccionID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Association Name="RestriccionesDieteticas_ComidasRestricciones" Member="ComidasRestricciones" ThisKey="RestriccionID" OtherKey="RestriccionID" Type="ComidasRestricciones" />
+      <Association Name="RestriccionesDieteticas_UsuariosRestricciones" Member="UsuariosRestricciones" ThisKey="RestriccionID" OtherKey="RestriccionID" Type="UsuariosRestricciones" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Usuarios" Member="Usuarios">
+    <Type Name="Usuarios">
+      <Column Name="UsuarioID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Contrasena" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaRegistro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Usuarios_PreferenciasUsuarios" Member="PreferenciasUsuarios" ThisKey="UsuarioID" OtherKey="UsuarioID" Type="PreferenciasUsuarios" />
+      <Association Name="Usuarios_UsuariosRestricciones" Member="UsuariosRestricciones" ThisKey="UsuarioID" OtherKey="UsuarioID" Type="UsuariosRestricciones" />
+      <Association Name="Usuarios_Wishlist" Member="Wishlist" ThisKey="UsuarioID" OtherKey="UsuarioID" Type="Wishlist" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UsuariosRestricciones" Member="UsuariosRestricciones">
+    <Type Name="UsuariosRestricciones">
+      <Column Name="UsuarioID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="RestriccionID" Type="System.Int32" DbType="Int NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Association Name="RestriccionesDieteticas_UsuariosRestricciones" Member="RestriccionesDieteticas" ThisKey="RestriccionID" OtherKey="RestriccionID" Type="RestriccionesDieteticas" IsForeignKey="true" />
+      <Association Name="Usuarios_UsuariosRestricciones" Member="Usuarios" ThisKey="UsuarioID" OtherKey="UsuarioID" Type="Usuarios" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Wishlist" Member="Wishlist">
+    <Type Name="Wishlist">
+      <Column Name="WishlistID" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="UsuarioID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ComidaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Comidas_Wishlist" Member="Comidas" ThisKey="ComidaID" OtherKey="ComidaID" Type="Comidas" IsForeignKey="true" />
+      <Association Name="Usuarios_Wishlist" Member="Usuarios" ThisKey="UsuarioID" OtherKey="UsuarioID" Type="Usuarios" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Function Name="dbo.sp_AgregarComida" Method="sp_AgregarComida">
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Tipo" Parameter="tipo" Type="System.String" DbType="NVarChar(50)" />
+    <Parameter Name="DetallesPreparacion" Parameter="detallesPreparacion" Type="System.String" DbType="NVarChar(MAX)" />
+    <Parameter Name="LinkPedido" Parameter="linkPedido" Type="System.String" DbType="NVarChar(MAX)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_AgregarComidaAWishlist" Method="sp_AgregarComidaAWishlist">
+    <Parameter Name="UsuarioID" Parameter="usuarioID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ComidaID" Parameter="comidaID" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_AgregarRestriccion" Method="sp_AgregarRestriccion">
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_AgregarUsuario" Method="sp_AgregarUsuario">
+    <Parameter Name="Nombre" Parameter="nombre" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Contrasena" Parameter="contrasena" Type="System.String" DbType="NVarChar(100)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_AsignarRestriccionAComida" Method="sp_AsignarRestriccionAComida">
+    <Parameter Name="ComidaID" Parameter="comidaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="RestriccionID" Parameter="restriccionID" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_AsignarRestriccionAUsuario" Method="sp_AsignarRestriccionAUsuario">
+    <Parameter Name="UsuarioID" Parameter="usuarioID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="RestriccionID" Parameter="restriccionID" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_RegistrarPreferencia" Method="sp_RegistrarPreferencia">
+    <Parameter Name="UsuarioID" Parameter="usuarioID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="ComidaID" Parameter="comidaID" Type="System.Int32" DbType="Int" />
+    <Parameter Name="LeGusta" Parameter="leGusta" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.sp_ObtenerWishlist" Method="sp_ObtenerWishlist">
+    <Parameter Name="UsuarioID" Parameter="usuarioID" Type="System.Int32" DbType="Int" />
+    <ElementType Name="sp_ObtenerWishlistResult">
+      <Column Name="WishlistID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ComidaID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ComidaNombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="ComidaTipo" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="DetallesPreparacion" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="LinkPedido" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.sp_Inicio" Method="sp_Inicio">
+    <Parameter Name="Email" Parameter="email" Type="System.String" DbType="NVarChar(100)" />
+    <Parameter Name="Contrasena" Parameter="contrasena" Type="System.String" DbType="NVarChar(100)" />
+    <ElementType Name="sp_InicioResult">
+      <Column Name="UsuarioID" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Nombre" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Contrasena" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="FechaRegistro" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </ElementType>
+  </Function>
+</Database>
